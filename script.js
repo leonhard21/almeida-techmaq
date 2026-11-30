@@ -38,7 +38,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // tela de diagnóstico ao vivo (só na página inicial)
 if($('#log')){
 const fmt=n=>n.toLocaleString('pt-BR');
-const G={rail:[1640,1580,1700,'',2100],temp:[91,88,94,'',120],rpm:[1850,1780,1920,'',2600],load:[64,58,72,'',100]};
+// faixa de oscilação [mínimo, máximo] e o fundo de escala de cada medidor
+const G={rail:[1580,1700,2100],temp:[88,94,120],rpm:[1780,1920,2600],load:[58,72,100]};
 let t=42*60+17;
 const LOG=[['› Leitura de módulos ............. OK',''],['› SPN 636 FMI 2 · intermitência sensor (histórico)','w'],['› Chicote principal .............. verificado',''],['› Relatório técnico .............. gerado ✓','']];
 const log=$('#log'); let li=0;
@@ -46,7 +47,7 @@ const addLog=()=>{ if(li>=LOG.length){ log.innerHTML=''; li=0; } const d=documen
 if(reduce){ LOG.forEach(()=>addLog()); } else {
   addLog(); setInterval(addLog,1600);
   setInterval(()=>{ t++; const h=String(Math.floor(t/3600)).padStart(2,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0'); $('#clock').textContent=`${h}:${m}:${s}`;
-    for(const [k,[base,lo,hi,_,max]] of Object.entries(G)){ const v=Math.round(lo+Math.random()*(hi-lo)); document.querySelector(`[data-g="${k}"]`).textContent=fmt(v); document.querySelector(`[data-b="${k}"]`).style.width=(v/max*100).toFixed(0)+'%'; } },1000);
+    for(const [k,[lo,hi,max]] of Object.entries(G)){ const v=Math.round(lo+Math.random()*(hi-lo)); document.querySelector(`[data-g="${k}"]`).textContent=fmt(v); document.querySelector(`[data-b="${k}"]`).style.width=(v/max*100).toFixed(0)+'%'; } },1000);
 }
 }
 // copiar

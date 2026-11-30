@@ -11,9 +11,6 @@ const CATS={
   escavadeiras:{label:'Escavadeiras', nome:'Escavadeira hidráulica',
     descricao:'Escavadeira sobre esteiras para escavação, carregamento e abertura de valas, do porte médio à mineração.',
     aplicacoes:['Terraplenagem','Valas e drenagem','Mineração','Carregamento de caminhões']},
-  'escavadeiras-rodas':{label:'Escavadeiras de rodas', nome:'Escavadeira de rodas',
-    descricao:'Escavadeira sobre pneus, que se desloca rápido entre frentes de serviço sem carreta.',
-    aplicacoes:['Obras urbanas','Manutenção de vias','Manuseio de material']},
   retroescavadeiras:{label:'Retroescavadeiras', nome:'Retroescavadeira',
     descricao:'Máquina versátil que combina carregadeira e escavadeira para obras de pequeno e médio porte.',
     aplicacoes:['Obras urbanas','Valas','Manutenção de fazendas','Carregamento leve']},
@@ -29,24 +26,12 @@ const CATS={
   motoniveladoras:{label:'Motoniveladoras', nome:'Motoniveladora',
     descricao:'Motoniveladora para nivelamento, conformação de estradas e acabamento de terraplenagem.',
     aplicacoes:['Estradas de terra','Acabamento de terraplenagem','Manutenção de vias','Mineração']},
-  compactadores:{label:'Compactadores', nome:'Rolo compactador',
-    descricao:'Rolo para compactação de solo e asfalto em obras de terraplenagem e pavimentação.',
-    aplicacoes:['Compactação de solo','Pavimentação','Aterros','Estradas']},
-  telescopicos:{label:'Manipuladores telescópicos', nome:'Manipulador telescópico',
-    descricao:'Manipulador com lança telescópica para elevar e posicionar cargas em altura.',
-    aplicacoes:['Construção civil','Armazéns','Agro','Montagem industrial']},
-  'manipuladores-materiais':{label:'Manipuladores de materiais', nome:'Manipulador de materiais',
-    descricao:'Máquina com cabine elevada para movimentar sucata, toras e material a granel.',
-    aplicacoes:['Sucata e reciclagem','Portos','Madeira']},
-  pavimentacao:{label:'Pavimentação', nome:'Equipamento de pavimentação',
-    descricao:'Equipamento para aplicação, fresagem e recuperação de pavimento asfáltico.',
-    aplicacoes:['Pavimentação','Recuperação de rodovias','Obras urbanas']},
 };
 
 // Somente linha amarela Caterpillar: cat(categoria, modelo, especificações [, campos extras])
 // a foto de cada modelo fica em img/catalogo/cat-<modelo>.webp (imagens do site da Caterpillar)
 const fotoCat=modelo=>'img/catalogo/cat-'+modelo.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.webp';
-const cat=(c,modelo,specs,extra={})=>({cat:c, modelo:'Caterpillar '+modelo, specs, fotos:[fotoCat(modelo)], ...extra});
+const cat=(c,modelo,specs,extra={})=>({cat:c, modelo:'Caterpillar '+modelo, specs, foto:fotoCat(modelo), ...extra});
 const MAQUINAS=[
   cat('miniescavadeiras','301.5',[['Peso operacional','≈ 1,6 t'],['Potência','≈ 18 hp']]),
   cat('miniescavadeiras','302.7',[['Peso operacional','≈ 2,7 t'],['Potência','≈ 24 hp']]),
@@ -65,7 +50,6 @@ const MAQUINAS=[
   cat('escavadeiras','352',[['Peso operacional','≈ 52 t'],['Potência','≈ 424 hp']]),
   cat('escavadeiras','374',[['Peso operacional','≈ 72 t'],['Potência','≈ 473 hp']]),
   cat('escavadeiras','395',[['Peso operacional','≈ 95 t'],['Potência','≈ 543 hp']]),
-  cat('escavadeiras-rodas','M318',[['Peso operacional','≈ 18 t'],['Potência','≈ 173 hp']]),
   cat('retroescavadeiras','416',[['Peso operacional','≈ 7,4 t'],['Potência','≈ 70 hp']]),
   cat('retroescavadeiras','420',[['Peso operacional','≈ 8 t'],['Potência','≈ 93 hp']]),
   cat('retroescavadeiras','432',[['Peso operacional','≈ 8,5 t'],['Potência','≈ 100 hp']]),
@@ -110,28 +94,10 @@ const MAQUINAS=[
   cat('motoniveladoras','16',[['Peso operacional','≈ 31 t'],['Lâmina','≈ 4,9 m']]),
   cat('motoniveladoras','18',[['Peso operacional','≈ 37 t'],['Lâmina','≈ 5,5 m']]),
   cat('motoniveladoras','24',[['Peso operacional','≈ 74 t'],['Lâmina','≈ 7,3 m']]),
-  cat('compactadores','CS54B',[['Peso operacional','≈ 11 t'],['Cilindro','≈ 2,1 m · solo']]),
-  cat('compactadores','CS56B',[['Peso operacional','≈ 11,5 t'],['Cilindro','≈ 2,1 m · solo']]),
-  cat('compactadores','CS66B',[['Peso operacional','≈ 13 t'],['Cilindro','≈ 2,1 m · solo']]),
-  cat('compactadores','CS74B',[['Peso operacional','≈ 15 t'],['Cilindro','≈ 2,1 m · solo']]),
-  cat('compactadores','CS79B',[['Peso operacional','≈ 18 t'],['Cilindro','≈ 2,1 m · solo']]),
-  cat('compactadores','CB10',[['Peso operacional','≈ 10 t'],['Cilindro','≈ 1,7 m · asfalto']],{nome:'Rolo tandem'}),
-  cat('compactadores','CW34',[['Peso operacional','≈ 10 a 27 t'],['Rodado','Pneus · asfalto']],{nome:'Rolo de pneus'}),
-  cat('telescopicos','TH255',[['Capacidade','≈ 2,5 t'],['Altura de elevação','≈ 5,5 m']]),
-  cat('telescopicos','TH357',[['Capacidade','≈ 3,5 t'],['Altura de elevação','≈ 7 m']]),
-  cat('telescopicos','TH408',[['Capacidade','≈ 4 t'],['Altura de elevação','≈ 8 m']]),
-  cat('telescopicos','TH514',[['Capacidade','≈ 5 t'],['Altura de elevação','≈ 14 m']]),
-  cat('manipuladores-materiais','MH3022',[['Peso operacional','≈ 22 t'],['Rodado','Pneus']]),
-  cat('manipuladores-materiais','MH3024',[['Peso operacional','≈ 24 t'],['Rodado','Pneus']]),
-  cat('pavimentacao','AP555',[['Tipo','Vibroacabadora'],['Rodado','Esteiras']],{nome:'Vibroacabadora de asfalto'}),
-  cat('pavimentacao','AP600',[['Tipo','Vibroacabadora'],['Rodado','Pneus']],{nome:'Vibroacabadora de asfalto'}),
-  cat('pavimentacao','PM310',[['Tipo','Fresadora'],['Largura de corte','≈ 1 m']],{nome:'Fresadora de asfalto'}),
-  cat('pavimentacao','PM620',[['Tipo','Fresadora'],['Largura de corte','≈ 2 m']],{nome:'Fresadora de asfalto'}),
-  cat('pavimentacao','RM500',[['Tipo','Recicladora'],['Largura de corte','≈ 2,4 m']],{nome:'Recicladora de solo'}),
 ];
 // completa cada máquina com os dados da categoria e agrupa na ordem dos filtros
 const ORDEM=Object.keys(CATS);
-MAQUINAS.forEach(m=>{ const c=CATS[m.cat]; m.nome??=c.nome; m.fotos??=[]; m.descricao??=c.descricao; m.aplicacoes??=c.aplicacoes; });
+MAQUINAS.forEach(m=>{ const c=CATS[m.cat]; m.nome??=c.nome; m.descricao??=c.descricao; m.aplicacoes??=c.aplicacoes; });
 MAQUINAS.sort((a,b)=>ORDEM.indexOf(a.cat)-ORDEM.indexOf(b.cat));
 
 const OBRAS=[
@@ -146,15 +112,15 @@ const OBRAS=[
 ];
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const foto=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:`<svg class="ic" aria-hidden="true"><use href="#i-crane"/></svg>`;
+const foto=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
 const grid=document.getElementById('maq-grid');
 // link direto para o WhatsApp já com a máquina na mensagem
 const waLocacao=m=>'https://wa.me/5591991567936?text='+encodeURIComponent(`Olá, Almeida Tech Maq! Vim pelo site e gostaria de consultar a disponibilidade para locação: ${m.nome} (${m.modelo}).`);
 const specsDl=specs=>`<dl>${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 grid.innerHTML=MAQUINAS.map((m,i)=>`
-  <article class="maq${m.fotos.length?'':' sem-foto'}" data-cat="${esc(m.cat)}" data-i="${i}">
-    <div class="ph">${foto(m.fotos[0],m.nome+' '+m.modelo)}${m.fotos.length>1?`<span class="nfotos">${m.fotos.length} fotos</span>`:''}</div>
+  <article class="maq" data-cat="${esc(m.cat)}" data-i="${i}">
+    <div class="ph">${foto(m.foto,m.nome+' '+m.modelo)}</div>
     <div class="in">
       <span class="tag">${esc(CATS[m.cat].label)}</span>
       <h3>${esc(m.nome)}</h3><p class="modelo">${esc(m.modelo)}</p>
@@ -167,17 +133,9 @@ grid.innerHTML=MAQUINAS.map((m,i)=>`
   </article>`).join('')+'<p class="maq-vazio" hidden>Nenhuma máquina nesta categoria no momento. Fale com a gente pelo WhatsApp.</p>';
 
 // detalhe da máquina: abre ao clicar em qualquer parte do card (menos no botão Consultar)
-const ficha=document.getElementById('ficha'), fFoto=document.getElementById('f-foto'), fThumbs=document.getElementById('f-thumbs');
-let atual=null, fi=0;
-const mostrarFoto=n=>{
-  const f=atual.fotos; if(!f.length) return;
-  fi=(n+f.length)%f.length;
-  fFoto.innerHTML=`<img src="${esc(f[fi])}" alt="${esc(atual.nome+' '+atual.modelo+' — foto '+(fi+1)+' de '+f.length)}">`;
-  document.getElementById('f-cont').textContent=`${fi+1} / ${f.length}`;
-  fThumbs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===fi));
-};
+const ficha=document.getElementById('ficha');
 const abrirFicha=m=>{
-  atual=m;
+  document.getElementById('f-foto').innerHTML=`<img src="${esc(m.foto)}" alt="${esc(m.nome+' '+m.modelo)}">`;
   document.getElementById('f-tag').textContent=CATS[m.cat].label;
   document.getElementById('f-nome').textContent=m.nome;
   document.getElementById('f-modelo').textContent=m.modelo;
@@ -185,25 +143,12 @@ const abrirFicha=m=>{
   document.getElementById('f-specs').innerHTML=specsDl(m.specs);
   document.getElementById('f-apl').innerHTML=m.aplicacoes.map(a=>`<li>${esc(a)}</li>`).join('');
   document.getElementById('f-quote').href=waLocacao(m);
-  ficha.classList.toggle('sem-foto',!m.fotos.length);
-  ficha.classList.toggle('uma-foto',m.fotos.length<2);
-  fFoto.innerHTML=m.fotos.length?'':foto('',m.nome);
-  fThumbs.innerHTML=m.fotos.map((f,j)=>`<button type="button" aria-label="Foto ${j+1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('');
-  fThumbs.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>mostrarFoto(j)));
-  mostrarFoto(0);
   ficha.showModal(); document.body.style.overflow='hidden';
 };
 grid.addEventListener('click',e=>{
   const card=e.target.closest('.maq'); if(!card||e.target.closest('.maq-wa')) return;
   abrirFicha(MAQUINAS[card.dataset.i]);
 });
-document.getElementById('f-prev').addEventListener('click',()=>mostrarFoto(fi-1));
-document.getElementById('f-next').addEventListener('click',()=>mostrarFoto(fi+1));
-ficha.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') mostrarFoto(fi-1); if(e.key==='ArrowRight') mostrarFoto(fi+1); });
-// arrastar para o lado troca a foto no celular
-let x0=null;
-fFoto.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-fFoto.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) mostrarFoto(fi+(dx<0?1:-1)); x0=null; });
 const fecharFicha=()=>ficha.close();
 document.getElementById('f-x').addEventListener('click',fecharFicha);
 ficha.addEventListener('click',e=>{ if(e.target===ficha) fecharFicha(); });
@@ -227,6 +172,10 @@ const chips=[...filtros.querySelectorAll('.chip')];
 // paginação: 12 máquinas por página, com a opção de ver todas de uma vez
 const POR_PAG=12, paginas=document.getElementById('paginas');
 let catAtual='todas', pag=1, verTodas=false;
+// em "Todas" as máquinas aparecem embaralhadas, numa ordem nova a cada visita;
+// dentro de uma categoria seguem do menor para o maior porte
+const porCategoria=[...grid.querySelectorAll('.maq')], embaralhadas=[...porCategoria];
+for(let i=embaralhadas.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [embaralhadas[i],embaralhadas[j]]=[embaralhadas[j],embaralhadas[i]]; }
 // números das páginas, com reticências quando são muitas: 1 2 3 4 … 8 · 1 … 4 5 6 … 8 · 1 … 5 6 7 8
 // no celular cabem menos botões: 1 2 3 … 8 · 1 … 4 … 8
 const estreito=matchMedia('(max-width:480px)');
@@ -238,7 +187,7 @@ const numeros=(n,total)=>{
   return [1,...(ini>2?['…']:[]),...[...Array(fim-ini+1)].map((_,i)=>ini+i),...(fim<total-1?['…']:[]),total];
 };
 const mostrar=()=>{
-  const cards=[...grid.querySelectorAll('.maq')], ok=cards.filter(c=>catAtual==='todas'||c.dataset.cat===catAtual);
+  const cards=catAtual==='todas'?embaralhadas:porCategoria, ok=cards.filter(c=>catAtual==='todas'||c.dataset.cat===catAtual);
   const total=Math.max(1,Math.ceil(ok.length/POR_PAG)); pag=Math.min(pag,total);
   const ini=verTodas?0:(pag-1)*POR_PAG, fim=verTodas?ok.length:Math.min(ini+POR_PAG,ok.length);
   cards.forEach(c=>c.hidden=true); ok.slice(ini,fim).forEach(c=>c.hidden=false);
@@ -266,7 +215,9 @@ estreito.addEventListener('change',()=>mostrar());
 
 const filtrar=cat=>{
   chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===cat));
-  catAtual=cat; pag=1; mostrar();
+  catAtual=cat; pag=1;
+  grid.prepend(...(cat==='todas'?embaralhadas:porCategoria));
+  mostrar();
   // no celular os filtros rolam de lado: deixa o escolhido à vista
   const ativo=chips.find(c=>c.dataset.cat===cat); if(ativo) filtros.scrollLeft=ativo.offsetLeft-filtros.offsetLeft-16;
 };
