@@ -101,13 +101,13 @@ MAQUINAS.forEach(m=>{ const c=CATS[m.cat]; m.nome??=c.nome; m.descricao??=c.desc
 MAQUINAS.sort((a,b)=>ORDEM.indexOf(a.cat)-ORDEM.indexOf(b.cat));
 
 const OBRAS=[
-  {foto:'img/caminhonete-em-estrada-de-fazenda.webp', tag:'Agro · Paragominas - PA', titulo:'Abertura de estradas em fazenda',
+  {foto:'img/motoniveladora-em-estrada-de-terra.webp', tag:'Agro · Paragominas - PA', titulo:'Abertura de estradas em fazenda',
    texto:'Abertura e cascalhamento de estradas internas para escoamento da safra.', maquinas:['Trator de esteira','Motoniveladora']},
-  {foto:'img/escavadeira-em-operacao.webp', tag:'Mineração · Pará', titulo:'Apoio a frente de lavra',
+  {foto:'img/escavadeiras-em-mina-a-ceu-aberto.webp', tag:'Mineração · Pará', titulo:'Apoio a frente de lavra',
    texto:'Locação mensal com mecânico de campo dedicado.', maquinas:['Escavadeira hidráulica','Pá carregadeira']},
-  {foto:'img/equipe-tecnica-em-manutencao.webp', tag:'Usina · Pará', titulo:'Manutenção de pátio de usina',
+  {foto:'img/pa-carregadeira-em-patio-de-brita.webp', tag:'Usina · Pará', titulo:'Manutenção de pátio de usina',
    texto:'Limpeza e movimentação de material no pátio durante a entressafra.', maquinas:['Pá carregadeira','Retroescavadeira']},
-  {foto:'img/oficina.webp', tag:'Construção · Paragominas - PA', titulo:'Terraplenagem de galpão',
+  {foto:'img/escavadeira-carregando-caminhao-em-obra.webp', tag:'Construção · Paragominas - PA', titulo:'Terraplenagem de galpão',
    texto:'Corte, aterro e compactação para fundação de galpão industrial.', maquinas:['Escavadeira hidráulica','Trator de esteira']},
 ];
 
